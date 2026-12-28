@@ -31,7 +31,7 @@ else
 	# Build release and androidTest APKs using Gradle (x86_64 by default for emulator speed).
 	# Override with E2E_ANDROID_ARCHS when building for real devices.
 	GRADLE_ARCH_ARGS=()
-	ARCHITECTURES=${E2E_ANDROID_ARCHS:-x86_64}
+	ARCHITECTURES=${E2E_ANDROID_ARCHS:-arm64-v8a}
 	GRADLE_ARCH_ARGS+=("-PreactNativeArchitectures=${ARCHITECTURES}")
 	(cd android && ./gradlew assembleRelease assembleReleaseAndroidTest -DtestBuildType=release "${GRADLE_ARCH_ARGS[@]}")
 	RELEASE_APK=./android/app/build/outputs/apk/release/app-release.apk
