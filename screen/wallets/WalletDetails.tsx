@@ -885,26 +885,6 @@ const WalletDetails: React.FC = () => {
                   />
                 </>
               )}
-              {(isWatchOnlyHd || wallet.type === MultisigHDWallet.type || wallet.allowCosignPsbt()) && (
-                <SettingsListItem
-                  title={loc.wallets.details_use_bbqr}
-                  switch={{
-                    value: walletUseBBQR,
-                    onValueChange: async (value: boolean) => {
-                      setWalletUseBBQR(value);
-                      triggerHapticFeedback(HapticFeedbackTypes.ImpactLight);
-                      try {
-                        await setWalletIdUseBBQR(walletID, value);
-                      } catch (error) {
-                        triggerHapticFeedback(HapticFeedbackTypes.NotificationError);
-                        console.error(errorMessage(error));
-                      }
-                    },
-                  }}
-                  switchTestID="UseBBQRSwitch"
-                  bottomDivider
-                />
-              )}
               <Text onPress={exportInternals} style={[styles.textLabel2, stylesHook.textLabel2, styles.optionsSubheader]}>
                 {loc.transactions.list_title}
               </Text>
@@ -1001,6 +981,26 @@ const WalletDetails: React.FC = () => {
             >
               {isAdvancedExpanded && (
                 <>
+                  {(isWatchOnlyHd || wallet.type === MultisigHDWallet.type || wallet.allowCosignPsbt()) && (
+                    <SettingsListItem
+                      title={loc.wallets.details_use_bbqr}
+                      switch={{
+                        value: walletUseBBQR,
+                        onValueChange: async (value: boolean) => {
+                          setWalletUseBBQR(value);
+                          triggerHapticFeedback(HapticFeedbackTypes.ImpactLight);
+                          try {
+                            await setWalletIdUseBBQR(walletID, value);
+                          } catch (error) {
+                            triggerHapticFeedback(HapticFeedbackTypes.NotificationError);
+                            console.error(errorMessage(error));
+                          }
+                        },
+                      }}
+                      switchTestID="UseBBQRSwitch"
+                      bottomDivider
+                    />
+                  )}
                   <SettingsListItem
                     title={loc.wallets.details_type}
                     titleStyle={stylesHook.advancedListItemTitle}
